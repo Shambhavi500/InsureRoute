@@ -55,10 +55,13 @@ You can deploy the React frontend to either Cloud Run (containerized) or Firebas
    ```
 
 2. Update your API configuration:
-   Ensure your frontend API calls point to the new backend URL generated in Step 2. You may need to create a `.env.production` file:
+   Ensure your frontend API calls point to the new backend URL generated in Step 2. The frontend reads `VITE_API_BASE` (see `frontend/src/api/index.js`); Vite loads env files from the repository root (`envDir: '../'` in `frontend/vite.config.js`), so create `.env.production` there:
    ```env
-   VITE_API_URL=https://insureroute-backend-xyz.run.app
+   VITE_API_BASE=https://insureroute-backend-xyz.run.app
    ```
+
+   If the frontend is served from a new URL, add it to the backend's allowed origins, e.g.
+   `--set-env-vars CORS_ALLOW_ORIGINS=https://your-frontend.run.app` when deploying the backend.
 
 3. Deploy the frontend:
    ```bash

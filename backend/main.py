@@ -21,11 +21,22 @@ load_dotenv()
 
 app = FastAPI(title="InsureRoute API", version="1.0")
 
-# Setup CORS
+# Setup CORS: only explicitly listed browser origins may call the API.
+# Override with CORS_ALLOW_ORIGINS (comma-separated). A wildcard is never
+# combined with credentialed requests.
+CORS_ALLOW_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "CORS_ALLOW_ORIGINS",
+        "https://insureroute-frontend-758641920121.us-central1.run.app,"
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ALLOW_ORIGINS,
+    allow_credentials="*" not in CORS_ALLOW_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
